@@ -651,4 +651,154 @@ textarea:focus {
   border-radius: 50%;
   background: #ffffff;
   padding: 3px;
+}/* Append to your global stylesheet. */
+a.card { display: block; color: inherit; text-decoration: none; }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 8px 0 20px; }
+.chip { padding: 8px 14px; border: 1px solid currentColor; border-radius: 999px; background: transparent; color: inherit; cursor: pointer; font: inherit; opacity: .7; }
+.chip.on { opacity: 1; background: #fff; color: #000; font-weight: 600; }
+.chip:focus-visible, .pform :is(input,select,textarea):focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
+fieldset { border: 0; padding: 0; margin: 0 0 8px; } legend { font-weight: 600; margin-bottom: 4px; }
+.estimator { display: grid; grid-template-columns: 1.4fr 1fr; gap: 32px; align-items: start; }
+.est-result { padding: 24px; border: 1px solid rgba(128,128,128,.4); border-radius: 12px; position: sticky; top: 90px; }
+.est-result strong { display: block; font-size: 1.7rem; margin: 6px 0 8px; }
+.est-result small { display: block; margin-bottom: 16px; opacity: .7; }
+.pform { display: grid; gap: 14px; max-width: 640px; } .pform.compact { max-width: none; }
+.pform label { display: grid; gap: 6px; font-weight: 500; }
+.pform :is(input,select,textarea) { padding: 10px 12px; border-radius: 8px; border: 1px solid rgba(128,128,128,.5); background: transparent; color: inherit; font: inherit; }
+.row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.hp-field { position: absolute; left: -9999px; }
+.form-error { color: #e5484d; } .form-note { opacity: .7; font-size: .9rem; }
+.form-done { padding: 24px; border: 1px solid rgba(128,128,128,.4); border-radius: 12px; }
+.faq-search { width: 100%; max-width: 420px; padding: 10px 12px; margin-bottom: 16px; border-radius: 8px; border: 1px solid rgba(128,128,128,.5); background: transparent; color: inherit; }
+@media (max-width: 800px) { .estimator { grid-template-columns: 1fr; } .est-result { position: static; } .row2 { grid-template-columns: 1fr; } }/* ---- Enquiry form fixes ---- */
+.pform {
+  width: 100%;
+  max-width: 640px;
+  margin: 28px auto 0;   /* centers the form inside the box */
+  text-align: left;      /* stops labels inheriting center alignment */
+  gap: 16px;
 }
+.pform label { text-align: left; font-size: .95rem; font-weight: 500; }
+
+.pform input,
+.pform select,
+.pform textarea {
+  width: 100%;
+  padding: 12px 14px;
+  border-radius: 10px;
+  border: 1px solid rgba(255, 255, 255, .28);
+  background: rgba(255, 255, 255, .08);
+  color: inherit;
+  font: inherit;
+}
+.pform textarea { resize: vertical; min-height: 120px; }
+.pform ::placeholder { color: currentColor; opacity: .55; }
+
+/* Fixes the white-on-white dropdown list */
+.pform select option {
+  background: #fff;
+  color: #14201a;
+}
+
+.pform .btn { width: 100%; justify-content: center; }
+.form-note { text-align: center; opacity: .75; }
+
+/* Form on light pages (/start, /estimate): keep fields visible */
+main > .container > .pform input,
+main > .container > .pform select,
+main > .container > .pform textarea,
+.est-result .pform input,
+.est-result .pform select,
+.est-result .pform textarea {
+  border-color: rgba(128, 128, 128, .5);
+  background: rgba(128, 128, 128, .08);
+}
+
+/* ---- Nav fix: stop the right-hand button being cut off ---- */
+.nav { gap: 16px; }
+.navlinks { gap: 16px; font-size: .92rem; white-space: nowrap; }
+.navcta { flex-shrink: 0; }
+.navcta .btn { white-space: nowrap; }
+@media (max-width: 1100px) {
+  .navlinks a:nth-child(1),   /* About */
+  .navlinks a:nth-child(5) {  /* Process */
+    display: none;
+  }
+}/* Append to app/globals.css. Overrides the old .wcard styles. */
+.works-filter { margin-bottom: 24px; }
+
+.works-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 24px; }
+
+.wcard {
+  display: flex; flex-direction: column;
+  border: 1px solid rgba(128, 128, 128, .28);
+  border-radius: 16px; overflow: hidden;
+  color: inherit; text-decoration: none;
+  background: rgba(255, 255, 255, .6);
+  transition: transform .2s ease, box-shadow .2s ease, border-color .2s ease;
+}
+.wcard:hover, .wcard:focus-visible {
+  transform: translateY(-4px);
+  border-color: hsl(var(--h, 150) 45% 40% / .7);
+  box-shadow: 0 14px 34px rgba(0, 0, 0, .14);
+}
+.wcard:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+
+/* browser-window preview */
+.wprev { position: relative; background: hsl(var(--h) 35% 22%); padding: 12px 12px 0; }
+.wbar { display: flex; align-items: center; gap: 6px; padding: 8px 10px; background: rgba(255, 255, 255, .12); border-radius: 8px 8px 0 0; }
+.wbar i { width: 8px; height: 8px; border-radius: 50%; background: rgba(255, 255, 255, .5); }
+.whost { margin-left: 8px; font-size: .75rem; color: rgba(255, 255, 255, .85); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.wscreen {
+  height: 150px; display: grid; place-items: center; overflow: hidden;
+  background: linear-gradient(135deg, hsl(var(--h) 55% 48%), hsl(calc(var(--h) + 40) 60% 30%));
+}
+.wscreen img { width: 100%; height: 100%; object-fit: cover; object-position: top; transition: transform .5s ease; }
+.wcard:hover .wscreen img { transform: scale(1.04); }
+.winitial { font-size: 4rem; font-weight: 800; color: rgba(255, 255, 255, .85); }
+
+.wlive {
+  position: absolute; top: 52px; right: 20px;
+  display: inline-flex; align-items: center; gap: 6px;
+  padding: 4px 10px; border-radius: 999px;
+  background: #fff; color: #14201a; font-size: .75rem; font-weight: 600;
+}
+.wlive b { width: 8px; height: 8px; border-radius: 50%; background: #1fb26b; animation: wpulse 1.8s infinite; }
+@keyframes wpulse { 0% { box-shadow: 0 0 0 0 rgba(31, 178, 107, .6); } 70%, 100% { box-shadow: 0 0 0 8px rgba(31, 178, 107, 0); } }
+@media (prefers-reduced-motion: reduce) { .wlive b { animation: none; } .wcard, .wscreen img { transition: none; } }
+
+.wbody { display: flex; flex-direction: column; gap: 8px; padding: 18px 20px 20px; flex: 1; }
+.wbody h3 { margin: 0; }
+.wbody p { margin: 0; opacity: .85; }
+.wcard-link { margin-top: auto; padding-top: 10px; font-weight: 700; }
+.wcard:hover .wcard-link { text-decoration: underline; }/* Append AFTER works.additions.css. Turns the grid into a carousel. */
+.wcarousel { position: relative; }
+.wtrack {
+  display: flex; gap: 24px; overflow-x: auto;
+  scroll-snap-type: x mandatory; scroll-behavior: smooth;
+  padding: 6px 4px 18px; scrollbar-width: thin;
+}
+.wtrack:focus-visible { outline: 2px solid currentColor; outline-offset: 4px; border-radius: 12px; }
+.wtrack .wcard { flex: 0 0 min(340px, 84%); scroll-snap-align: start; }
+
+.wnav {
+  position: absolute; top: 38%; z-index: 2;
+  width: 44px; height: 44px; border-radius: 50%;
+  border: 1px solid rgba(128, 128, 128, .4);
+  background: #fff; color: #14201a;
+  font-size: 1.6rem; line-height: 1; cursor: pointer;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, .18);
+}
+.wnav.prev { left: -14px; } .wnav.next { right: -14px; }
+.wnav:hover { background: #14201a; color: #fff; }
+.wnav:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
+@media (max-width: 700px) { .wnav { display: none; } } /* swipe on phones */
+
+.wsource {
+  display: flex; align-items: center; gap: 8px;
+  margin-top: 12px; padding-top: 12px;
+  border-top: 1px solid rgba(128, 128, 128, .25);
+  font-size: .8rem; opacity: .75;
+}
+.wsource img { width: 18px; height: 18px; border-radius: 4px; object-fit: contain; }
+@media (prefers-reduced-motion: reduce) { .wtrack { scroll-behavior: auto; } }

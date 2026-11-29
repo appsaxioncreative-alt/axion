@@ -1,5 +1,6 @@
 import Works from '@/components/Works';
 import Tracker from '@/components/Tracker';
+import ProjectForm from '@/components/ProjectForm'; // NEW
 import { db } from '@/lib/firebase-admin';
 
 export const dynamic = 'force-dynamic';
@@ -13,11 +14,12 @@ async function getProjects() {
   }
 }
 
+// CHANGED: third value is the link to each service's detail page
 const services = [
-  ['Mobile apps', 'High-performance Android and iOS apps built with Flutter.'],
-  ['Web platforms', 'Modern web apps, dashboards and e-commerce platforms.'],
-  ['Business systems', 'Inventory, production, ordering and management software shaped around your workflow.'],
-  ['Custom solutions', 'Software designed around your requirements, processes and goals.'],
+  ['Mobile apps', 'High-performance Android and iOS apps built with Flutter.', '/services/mobile-apps'],
+  ['Web platforms', 'Modern web apps, dashboards and e-commerce platforms.', '/services/websites'],
+  ['Business systems', 'Inventory, production, ordering and management software shaped around your workflow.', '/services/business-software'],
+  ['Custom solutions', 'Software designed around your requirements, processes and goals.', '/estimate'],
 ];
 const steps = [
   ['Discover', 'We learn your idea, goals, users and requirements.'],
@@ -71,7 +73,7 @@ const duo = [
 
 const faqs = [
   ['How long does a project take?', 'It depends on scope. A focused website or small app can take a few weeks, while larger platforms take longer. We give a timeline after the discovery call.'], // [edit]
-  ['How much does it cost?', 'Pricing depends on features, platforms and complexity. Email us your idea and we will send a clear quote.'], // [edit]
+  ['How much does it cost?', 'Pricing depends on features, platforms and complexity. Use our cost estimator for a starting figure, or send us your idea and we will send a clear quote.'], // CHANGED [edit]
   ['Do you build for both Android and iOS?', 'Yes. We use Flutter, so one codebase runs natively on both.'],
   ['Can I track my project?', 'Yes. Clients get a login to the portal where they can see whether their project is in development or completed.'],
   ['Do you support the product after launch?', 'Yes. After-service matters as much to us as development. Message us through the client portal to request servicing or updates any time.'],
@@ -84,29 +86,32 @@ export default async function Home() {
     <>
       <Tracker />
       <header className="nav-wrap">
-  <nav className="container nav">
-    <a className="logo" href="/">
-      <img src="/logo.png" alt="Axion Creatives Logo" />
-      <span className="logo-text">
-        Axion<span>Creatives</span>
-      </span>
-    </a>
+        <nav className="container nav">
+          <a className="logo" href="/">
+            <img src="/logo.png" alt="Axion Creatives Logo" />
+            <span className="logo-text">
+              Axion<span>Creatives</span>
+            </span>
+          </a>
 
-    <div className="navlinks">
-      <a href="#about">About</a>
-      <a href="#works">Our work</a>
-      <a href="#services">Services</a>
-      <a href="#process">Process</a>
-      <a href="#support">After-service</a>
-      <a href="#contact">Contact</a>
-    </div>
+          {/* CHANGED: links to the new pages */}
+          <div className="navlinks">
+            <a href="#about">About</a>
+            <a href="#works">Our work</a>
+            <a href="/services">Services</a>
+            <a href="/estimate">Cost estimator</a>
+            <a href="#process">Process</a>
+            <a href="#support">After-service</a>
+            <a href="/faq">FAQ</a>
+            <a href="#contact">Contact</a>
+          </div>
 
-    <div className="navcta">
-      <a className="btn ghost" href="/client">Client login</a>
-      <a className="btn primary" href="#contact">Start a project</a>
-    </div>
-  </nav>
-</header>
+          <div className="navcta">
+            <a className="btn ghost" href="/client">Client login</a>
+            <a className="btn primary" href="/start">Start a project</a>
+          </div>
+        </nav>
+      </header>
 
       <main>
         <section className="container hero">
@@ -116,7 +121,8 @@ export default async function Home() {
             <p className="lead">Mobile apps, web platforms and custom software. From idea to design, development and launch, and we stay with you after.</p>
             <p className="pill">Development + After-service. Equal priority.</p>
             <div className="actions">
-              <a className="btn primary" href="#contact">Start a project</a>
+              <a className="btn primary" href="/start">Start a project</a>
+              <a className="btn" href="/estimate">Get a price estimate</a>
               <a className="btn" href="#works">See our work</a>
             </div>
           </div>
@@ -156,10 +162,27 @@ export default async function Home() {
           <Works projects={projects} />
         </section>
 
+        {/* CHANGED: each card now links to its service page */}
         <section className="container section" id="services">
           <div className="sectionhead"><h2>What we build</h2><p>End-to-end development to help you build, grow and scale your ideas.</p></div>
           <div className="cards four">
-            {services.map(([t, d]) => <article className="card" key={t}><h3>{t}</h3><p>{d}</p></article>)}
+            {services.map(([t, d, href]) => (
+              <a className="card" href={href} key={t}>
+                <h3>{t}</h3><p>{d}</p><p><strong>Learn more</strong></p>
+              </a>
+            ))}
+          </div>
+          <div className="actions" style={{ marginTop: 24 }}>
+            <a className="btn" href="/services">View all services</a>
+          </div>
+        </section>
+
+        {/* NEW: estimator teaser */}
+        <section className="container section" id="estimate">
+          <div className="cta">
+            <h2>What will your project cost?</h2>
+            <p>Choose the type of software, platforms and features you need and see an estimated starting price in seconds. Then request a quotation.</p>
+            <a className="btn primary" href="/estimate">Try the cost estimator</a>
           </div>
         </section>
 
@@ -210,13 +233,21 @@ export default async function Home() {
               <details key={q}><summary>{q}</summary><p>{a}</p></details>
             ))}
           </div>
+          {/* NEW */}
+          <div className="actions" style={{ marginTop: 24 }}>
+            <a className="btn" href="/faq">More questions on pricing, timelines and technology</a>
+          </div>
         </section>
 
+        {/* CHANGED: the mailto button is replaced by the enquiry form (saves to Firebase) */}
         <section className="container section" id="contact">
           <div className="cta">
             <h2>Your idea could be the next product we build</h2>
             <p>Tell us what you want to create. We will build it, launch it and stay with you after.</p>
-            <a className="btn primary" href="mailto:apps.axion.creative@gmail.com?subject=Project%20Inquiry%20for%20Axion%20Creatives">Email us about your project</a>
+            <ProjectForm />
+            <p className="form-note">
+              Prefer email? Write to <a href="mailto:apps.axion.creative@gmail.com?subject=Project%20Inquiry%20for%20Axion%20Creatives">apps.axion.creative@gmail.com</a>
+            </p>
           </div>
         </section>
       </main>
@@ -225,6 +256,11 @@ export default async function Home() {
         <div className="container foot">
           <div><strong>Axion Creatives</strong><br />Ideas. Code. Real impact.<br />Built right. Supported always.</div>
           <div>apps.axion.creative@gmail.com<br />+91 77369 65095</div>
+          <div>
+            <a href="/services">Services</a><br />
+            <a href="/estimate">Cost estimator</a><br />
+            <a href="/faq">FAQ</a>
+          </div>
           <div>© 2026 Axion Creatives<br /><a href="/client">Client login</a></div>
         </div>
       </footer>

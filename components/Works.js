@@ -1,4 +1,5 @@
 'use client';
+import { useMemo, useRef, useState } from 'react';
 
 export function vid() {
   try {
@@ -14,27 +15,95 @@ export function track(payload) {
   else fetch('/api/track', { method: 'POST', body, keepalive: true });
 }
 
+// Stored URLs may lack "https://", which makes the browser treat them as paths on this site
+function fullUrl(url = '') {
+  const u = String(url).trim();
+  if (!u) return '#';
+  return /^https?:\/\//i.test(u) ? u : `https://${u.replace(/^\/+/, '')}`;
+}
+function host(url) {
+  try { return new URL(fullUrl(url)).hostname.replace(/^www\./, ''); } catch { return ''; }
+}
+
+const hues = { fitness: 150, fashion: 330, ecommerce: 28, 'e-commerce': 28, education: 215, healthcare: 190 };
+function hueFor(cat = '') {
+  const k = cat.toLowerCase();
+  const hit = Object.keys(hues).find((h) => k.includes(h));
+  if (hit) return hues[hit];
+  let n = 0; for (const c of k) n = (n * 31 + c.charCodeAt(0)) % 360;
+  return n;
+}
+
 export default function Works({ projects }) {
+  const [filter, setFilter] = useState('All');
+  const track_ = useRef(null);
+  const cats = useMemo(() => ['All', ...new Set(projects.map((p) => p.category).filter(Boolean))], [projects]);
+
   if (!projects.length)
     return <p className="muted">New demos are on the way. Check back soon.</p>;
+
+  const shown = filter === 'All' ? projects : projects.filter((p) => p.category === filter);
+  const slide = (dir) => {
+    const el = track_.current; if (!el) return;
+    el.scrollBy({ left: dir * Math.max(el.clientWidth * 0.8, 300), behavior: 'smooth' });
+  };
+  const pick = (c) => { setFilter(c); track_.current?.scrollTo({ left: 0 }); };
+
   return (
-    <div className="works-grid">
-      {projects.map((p) => (
-        <a
-          key={p.id}
-          className="wcard"
-          href={p.url}
-          target="_blank"
-          rel="noopener noreferrer"
-          onClick={() => track({ type: 'click', projectId: p.id, label: p.title })}
-        >
-          <div className="wcard-cat">{p.category || 'Demo'}</div>
-          <h3>{p.title}</h3>
-          <p>{p.description}</p>
-          <div className="tags">{(p.tags || []).map((t) => <span key={t}>{t}</span>)}</div>
-          <span className="wcard-link">Open live demo ↗</span>
-        </a>
-      ))}
-    </div>
+    <>
+      {cats.length > 2 && (
+        <div className="chips works-filter">
+          {cats.map((c) => (
+            <button type="button" key={c} aria-pressed={filter === c}
+              className={filter === c ? 'chip on' : 'chip'} onClick={() => pick(c)}>{c}</button>
+          ))}
+        </div>
+      )}
+
+      <div className="wcarousel">
+        <button type="button" className="wnav prev" aria-label="Previous projects" onClick={() => slide(-1)}>‹</button>
+
+        <div className="wtrack" ref={track_} tabIndex={0} aria-label="Project demos">
+          {shown.map((p) => {
+            const h = hueFor(p.category);
+            return (
+              <a
+                key={p.id}
+                className="wcard"
+                href={fullUrl(p.url)}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={`${p.title}, opens live demo in a new tab`}
+                onClick={() => track({ type: 'click', projectId: p.id, label: p.title })}
+              >
+                <div className="wprev" style={{ '--h': h }}>
+                  <div className="wbar">
+                    <i /><i /><i />
+                    <span className="whost">{host(p.url)}</span>
+                  </div>
+                  <div className="wscreen">
+                    {p.image
+                      ? <img src={p.image} alt={`Preview of ${p.title}`} loading="lazy" />
+                      : <span className="winitial" aria-hidden="true">{(p.title || '?').charAt(0)}</span>}
+                  </div>
+                  <span className="wlive"><b /> Live demo</span>
+                </div>
+
+                <div className="wbody">
+                  <div className="wcard-cat">{p.category || 'Demo'}</div>
+                  <h3>{p.title}</h3>
+                  <p>{p.description}</p>
+                  <div className="tags">{(p.tags || []).map((t) => <span key={t}>{t}</span>)}</div>
+                  <span className="wcard-link">Open live demo ↗</span>
+                  <span className="wsource"><img src="/logo.png" alt="" /> Designed and built by Axion Creatives</span>
+                </div>
+              </a>
+            );
+          })}
+        </div>
+
+        <button type="button" className="wnav next" aria-label="Next projects" onClick={() => slide(1)}>›</button>
+      </div>
+    </>
   );
 }
