@@ -1,0 +1,189 @@
+/* Theme variables + overrides. Import AFTER globals.css. */
+
+:root {
+  --c-deep: #164b35;
+  --c-main: #26734d;
+  --c-dark: #103626;
+  --c-soft: #e8f1eb;
+  --c-neon: #3fdc8f;
+  --c-neon-rgb: 63, 220, 143;
+  --c-main-rgb: 38, 115, 77;
+  --c-h1: #1c5a3b;
+  --c-h2: #0e2a1d;
+  --c-h3: #0a1c14;
+  --c-line: #a8c7b3;
+  --c-bg: #f6f8f6;
+  --c-ink-on-neon: #06180f;
+}
+html[data-theme="ocean"] {
+  --c-deep: #14407a; --c-main: #1d6fd1; --c-dark: #0d2c57; --c-soft: #e6f0fc;
+  --c-neon: #4cc2ff; --c-neon-rgb: 76, 194, 255; --c-main-rgb: 29, 111, 209;
+  --c-h1: #1a4f8f; --c-h2: #0c2748; --c-h3: #08182d; --c-line: #a9c3e6; --c-bg: #f5f8fc; --c-ink-on-neon: #04121f;
+}
+html[data-theme="violet"] {
+  --c-deep: #3d2a9c; --c-main: #6a4cf0; --c-dark: #271a69; --c-soft: #eeeaff;
+  --c-neon: #a58bff; --c-neon-rgb: 165, 139, 255; --c-main-rgb: 106, 76, 240;
+  --c-h1: #4a36b5; --c-h2: #1f1650; --c-h3: #140e35; --c-line: #c5baf5; --c-bg: #f8f6fd; --c-ink-on-neon: #120a33;
+}
+html[data-theme="sunset"] {
+  --c-deep: #8a3a0c; --c-main: #e0701a; --c-dark: #5c2606; --c-soft: #fdeede;
+  --c-neon: #ffa94d; --c-neon-rgb: 255, 169, 77; --c-main-rgb: 224, 112, 26;
+  --c-h1: #a9490f; --c-h2: #3a1a0a; --c-h3: #261107; --c-line: #f0c8a0; --c-bg: #fcf8f4; --c-ink-on-neon: #2b1403;
+}
+html[data-theme="rose"] {
+  --c-deep: #9c1f4d; --c-main: #d6336c; --c-dark: #661233; --c-soft: #fdeaf1;
+  --c-neon: #ff7aa8; --c-neon-rgb: 255, 122, 168; --c-main-rgb: 214, 51, 108;
+  --c-h1: #b0285b; --c-h2: #3d0f22; --c-h3: #280915; --c-line: #f0b8cc; --c-bg: #fcf6f8; --c-ink-on-neon: #33081a;
+}
+
+/* smooth colour change */
+:root body, :root .card, :root .btn, :root .cine, :root .cta, :root #support {
+  transition: background-color .4s ease, border-color .4s ease, color .4s ease;
+}
+
+/* ---------- base ---------- */
+:root body { background: var(--c-bg); }
+:root .btn.primary { background: var(--c-deep); border-color: var(--c-deep); box-shadow: 0 5px 14px rgba(var(--c-main-rgb), .18); }
+:root .btn.primary:hover { background: var(--c-dark); border-color: var(--c-dark); }
+:root .kicker { color: var(--c-main); }
+:root .pill { background: var(--c-soft); color: var(--c-deep); }
+:root .logo-text span { color: var(--c-main); }
+:root .navlinks a:hover, :root .foot a:hover { color: var(--c-main); }
+:root .navcta .btn.ghost { color: var(--c-deep); }
+:root .mnav-cta { background: var(--c-deep); }
+
+/* ---------- headings, cards, tags ---------- */
+:root .sectionhead h2::after { background: var(--c-main); }
+:root .card, :root .steps li, :root .duo-card:first-child { border-top-color: var(--c-main); }
+:root .card:hover, :root .wcard:hover { border-color: var(--c-line); }
+:root .wcard-cat, :root .duo-slogan { color: var(--c-main); }
+:root .tags span, :root .steps span { background: var(--c-soft); color: var(--c-deep); }
+:root .techs span { color: var(--c-deep); }
+:root .faq details[open] { border-color: var(--c-line); }
+:root .faq summary::marker { color: var(--c-main); }
+:root input:focus, :root select:focus, :root textarea:focus { outline-color: var(--c-main); }
+:root .admin aside button.on { background: var(--c-soft); color: var(--c-deep); }
+
+/* ---------- stats / gauges ---------- */
+:root .stats strong, :root .gauge-value { color: var(--c-deep); }
+:root .gauge-fill { stroke: var(--c-deep); }
+:root .gauge-hub { fill: var(--c-deep); }
+:root .gauge-card { box-shadow: 0 6px 24px rgba(var(--c-main-rgb), .08); }
+
+/* ---------- dark bands ---------- */
+:root #support { background: linear-gradient(135deg, var(--c-dark), var(--c-deep)); }
+:root #support .sectionhead h2::after { background: var(--c-neon); }
+:root #support .duo-card:last-child { background: var(--c-main); border-color: color-mix(in srgb, var(--c-main) 75%, #fff); }
+:root .cta { background: linear-gradient(135deg, var(--c-dark), var(--c-deep)); }
+:root .cta .btn.primary { background: var(--c-neon); color: var(--c-ink-on-neon); }
+:root .cta .btn.primary:hover { background: color-mix(in srgb, var(--c-neon) 80%, #fff); }
+:root .cta .btn:not(.primary):hover { color: var(--c-dark); }
+
+/* ---------- cinematic hero ---------- */
+:root .cine { background: radial-gradient(120% 90% at 80% 20%, var(--c-h1) 0%, var(--c-h2) 55%, var(--c-h3) 100%); }
+:root .cine::before { background: radial-gradient(420px circle at var(--mx, 72%) var(--my, 30%), rgba(var(--c-neon-rgb), .22), transparent 70%); }
+:root .cine-kicker { color: var(--c-neon); }
+:root .btn-cine { background: var(--c-neon); color: var(--c-ink-on-neon); }
+:root .btn-cine:hover { box-shadow: 0 10px 30px rgba(var(--c-neon-rgb), .35); }
+:root .btn-cine.ghost { background: transparent; color: inherit; }
+:root .cine-logo { filter: drop-shadow(0 0 26px rgba(var(--c-neon-rgb), .6)); }
+:root .cine-ring { border-color: rgba(var(--c-neon-rgb), .45); }
+:root body:has(.cine) .nav-wrap:not(.scrolled) .logo-text span { color: var(--c-neon); }
+:root body:has(.cine) .nav-wrap:not(.scrolled) .btn.primary { background: var(--c-neon); color: var(--c-ink-on-neon); }
+:root .codewin { border-color: rgba(var(--c-neon-rgb), .25); }
+:root .codetabs button.on { background: rgba(var(--c-neon-rgb), .2); }
+
+/* ---------- engineering page ---------- */
+:root .eng-hero { background: radial-gradient(120% 100% at 85% 0%, var(--c-h1) 0%, var(--c-h2) 55%, var(--c-h3) 100%); }
+:root .eng-hero::before {
+  background-image:
+    linear-gradient(rgba(var(--c-neon-rgb), .07) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(var(--c-neon-rgb), .07) 1px, transparent 1px);
+}
+:root .eng-kicker, :root .eng-hero h1 em, :root .eng-cmd span, :root .eng-mark, :root .eng-final, :root .eng-live { color: var(--c-neon); }
+:root .eng-live b, :root .eng-caret { background: var(--c-neon); }
+:root .eng-hero-badges span { border-color: rgba(var(--c-neon-rgb), .35); background: rgba(var(--c-neon-rgb), .08); }
+:root .eng-term { border-color: rgba(var(--c-neon-rgb), .28); }
+:root .eng-progress i { background: linear-gradient(90deg, var(--c-main), var(--c-neon)); }
+:root .eng-live.dark { color: var(--c-main); }
+:root .eng-live.dark b { background: var(--c-main); }
+:root .eng-ring-track { stroke: var(--c-soft); }
+:root .eng-ring-fill, :root .eng-chart-line { stroke: var(--c-main); }
+:root .eng-ring strong, :root .eng-metrics strong, :root .eng-marquee-track span { color: var(--c-deep); }
+:root .eng-num { background: var(--c-soft); color: var(--c-deep); }
+:root .eng-marquee-track span:hover { background: var(--c-deep); color: #fff; }
+:root .eng-card::after { background: radial-gradient(260px circle at var(--sx, 50%) var(--sy, 50%), rgba(var(--c-main-rgb), .16), transparent 70%); }
+
+/* ---------- phone tilt: --tx / --ty come from the sensor (-1 to 1) ---------- */
+.cine-visual { transform: translate3d(calc(var(--tx, 0) * -16px), calc(var(--ty, 0) * -16px), 0); transition: transform .15s linear; }
+.eng-term { transform: translate3d(calc(var(--tx, 0) * -8px), calc(var(--ty, 0) * -8px), 0); transition: transform .15s linear; }
+.eng-hero::before { background-position: calc(var(--tx, 0) * 22px) calc(var(--ty, 0) * 22px); }
+
+/* ---------- floating bulb ---------- */
+.bulb-wrap { position: fixed; top: 62px; right: 22px; z-index: 90; width: 44px; height: 0; }
+.bulb-glow {
+  position: absolute; top: 74px; left: 50%; width: 340px; height: 340px; transform: translate(-50%, -50%);
+  background: radial-gradient(circle, rgba(var(--c-neon-rgb), .32), transparent 65%);
+  pointer-events: none; opacity: .85; transition: background .4s ease;
+}
+.bulb-swing { position: absolute; top: 0; left: 0; width: 44px; transform-origin: 50% 0; will-change: transform; display: flex; flex-direction: column; align-items: center; }
+.bulb-cord { width: 2px; height: 28px; background: rgba(128, 128, 128, .75); }
+.bulb-btn { width: 44px; height: 64px; padding: 0; border: 0; background: none; cursor: pointer; display: block; }
+.bulb-btn svg { width: 100%; height: 100%; overflow: visible; filter: drop-shadow(0 0 12px rgba(var(--c-neon-rgb), .9)); transition: filter .4s ease; }
+.bulb-btn:hover svg { filter: drop-shadow(0 0 20px rgba(var(--c-neon-rgb), 1)); }
+.bulb-btn:focus-visible { outline: 2px solid var(--c-main); outline-offset: 4px; border-radius: 12px; }
+.bulb-glass { fill: var(--c-neon); stroke: var(--c-deep); stroke-width: 1.5; transition: fill .4s ease; }
+.bulb-fil { fill: none; stroke: #fff; stroke-width: 1.8; stroke-linecap: round; opacity: .9; }
+.bulb-base { fill: #7b8680; stroke: #4d5752; stroke-width: 1; }
+
+.bulb-panel {
+  position: absolute; top: 108px; right: 0; width: 230px; padding: 16px;
+  background: #fff; color: #14201a; border: 1px solid rgba(128, 128, 128, .25);
+  border-radius: 16px; box-shadow: 0 18px 44px rgba(0, 0, 0, .18); animation: bulbIn .2s ease both;
+}
+@keyframes bulbIn { from { opacity: 0; transform: translateY(-6px); } to { opacity: 1; transform: none; } }
+.bulb-title { margin: 0 0 12px; font-weight: 700; }
+.bulb-swatches { display: flex; gap: 10px; flex-wrap: wrap; }
+.bulb-sw {
+  width: 34px; height: 34px; border-radius: 50%; border: 3px solid #fff; background: var(--sw);
+  box-shadow: 0 0 0 1.5px rgba(128, 128, 128, .4); cursor: pointer; transition: transform .15s ease, box-shadow .15s ease;
+}
+.bulb-sw:hover { transform: scale(1.12); }
+.bulb-sw.on { box-shadow: 0 0 0 2.5px var(--sw); }
+.bulb-sw:focus-visible { outline: 2px solid #14201a; outline-offset: 3px; }
+.bulb-hint { margin: 12px 0 0; font-size: .8rem; opacity: .65; line-height: 1.4; }
+
+@media (max-width: 700px) {
+  .bulb-wrap { top: 56px; right: 10px; }
+  .bulb-glow { width: 240px; height: 240px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .bulb-panel { animation: none; }
+  .cine-visual, .eng-term { transform: none; transition: none; }
+}/* ---------- pin the bulb hangs from ---------- */
+.bulb-pin {
+  position: absolute; top: -8px; left: 50%; z-index: 3;
+  width: 16px; height: 16px; margin-left: -8px; border-radius: 50%;
+  pointer-events: none;
+  background: radial-gradient(circle at 35% 30%, #fff 0 8%, #e3e8e5 22%, #9aa5a0 62%, #5c6762 100%);
+  box-shadow:
+    0 3px 5px rgba(0, 0, 0, .35),          /* shadow on the surface */
+    inset 0 -2px 3px rgba(0, 0, 0, .28),   /* rounded underside */
+    0 0 0 1px rgba(60, 70, 65, .35);       /* thin metal edge */
+}
+/* small hole where the cord is tied */
+.bulb-pin::after {
+  content: ""; position: absolute; left: 50%; top: 50%;
+  width: 5px; height: 5px; margin: -2.5px 0 0 -2.5px; border-radius: 50%;
+  background: #3b4540; box-shadow: inset 0 1px 1px rgba(0, 0, 0, .6);
+}
+/* soft shadow cast on the header below the pin */
+.bulb-pin::before {
+  content: ""; position: absolute; left: 3px; top: 12px;
+  width: 12px; height: 5px; border-radius: 50%;
+  background: rgba(0, 0, 0, .22); filter: blur(2px); z-index: -1;
+}
+
+@media (max-width: 700px) {
+  .bulb-pin { width: 14px; height: 14px; margin-left: -7px; top: -7px; }
+}

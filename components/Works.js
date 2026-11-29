@@ -1,6 +1,6 @@
 'use client';
 import { useMemo, useRef, useState } from 'react';
-
+import SitePreview from './SitePreview';
 export function vid() {
   try {
     let v = localStorage.getItem('axion_vid');
@@ -37,6 +37,18 @@ function hueFor(cat = '') {
 export default function Works({ projects }) {
   const [filter, setFilter] = useState('All');
   const track_ = useRef(null);
+  const [active, setActive] = useState(0);
+  const drag = useRef({ down: false, x: 0, left: 0, moved: false });
+  const onScroll = (e) => {
+    const el = e.currentTarget, mid = el.scrollLeft + el.clientWidth / 2;
+    let best = 0, dist = Infinity;
+    [...el.children].forEach((c, i) => { const d = Math.abs(c.offsetLeft + c.offsetWidth / 2 - mid); if (d < dist) { dist = d; best = i; } });
+    setActive(best);
+  };
+  const down = (e) => { if (e.pointerType !== 'mouse') return; drag.current = { down: true, x: e.clientX, left: e.currentTarget.scrollLeft, moved: false }; e.currentTarget.classList.add('dragging'); };
+  const move = (e) => { const d = drag.current; if (!d.down) return; const dx = e.clientX - d.x; if (Math.abs(dx) > 5) d.moved = true; e.currentTarget.scrollLeft = d.left - dx; };
+  const up = (e) => { drag.current.down = false; e.currentTarget.classList.remove('dragging'); };
+  const stopClick = (e) => { if (drag.current.moved) { e.preventDefault(); e.stopPropagation(); drag.current.moved = false; } };
   const cats = useMemo(() => ['All', ...new Set(projects.map((p) => p.category).filter(Boolean))], [projects]);
 
   if (!projects.length)
@@ -63,13 +75,13 @@ export default function Works({ projects }) {
       <div className="wcarousel">
         <button type="button" className="wnav prev" aria-label="Previous projects" onClick={() => slide(-1)}>‹</button>
 
-        <div className="wtrack" ref={track_} tabIndex={0} aria-label="Project demos">
-          {shown.map((p) => {
+        <div className="wtrack" ref={track_} tabIndex={0} aria-label="Project demos" onScroll={onScroll} onPointerDown={down} onPointerMove={move} onPointerUp={up} onPointerLeave={up} onClickCapture={stopClick}>
+          {shown.map((p, i) => {
             const h = hueFor(p.category);
             return (
               <a
                 key={p.id}
-                className="wcard"
+                className={`wcard${i === active ? ' active' : ''}`}
                 href={fullUrl(p.url)}
                 target="_blank"
                 rel="noopener noreferrer"

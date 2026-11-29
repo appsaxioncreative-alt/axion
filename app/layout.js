@@ -1,18 +1,22 @@
-import { Bricolage_Grotesque, DM_Sans } from 'next/font/google';
 import './globals.css';
-
-const display = Bricolage_Grotesque({ subsets: ['latin'], variable: '--font-display' });
-const body = DM_Sans({ subsets: ['latin'], variable: '--font-body' });
-
-export const metadata = {
-  title: 'Axion Creatives — Ideas. Code. Real Impact.',
-  description: 'Axion Creatives builds mobile apps, web platforms and custom business software.',
-};
+import '@/components/theme.css';          // after globals.css
+import ThemeBulb from '@/components/ThemeBulb';
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="en">
-      <body className={`${display.variable} ${body.variable}`}>{children}</body>
+    <html lang="en" suppressHydrationWarning>
+      <head>
+        {/* applies the saved colour before first paint, so there's no flash */}
+        <script
+          dangerouslySetInnerHTML={{
+            __html: "try{var t=localStorage.getItem('axion-theme');if(t&&t!=='forest')document.documentElement.dataset.theme=t}catch(e){}",
+          }}
+        />
+      </head>
+      <body>
+        {children}
+        <ThemeBulb />
+      </body>
     </html>
   );
 }

@@ -1,0 +1,78 @@
+/* Styles for /start only. Scoped to this page, so nothing here touches globals.css. */
+.wrap {
+  padding: 56px 0 88px;
+  background: linear-gradient(180deg, #f4f9f6 0%, #e6f0ea 100%);
+}
+.grid {
+  width: min(1120px, 92%);
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: .9fr 1.1fr;
+  gap: 28px;
+  align-items: stretch;
+}
+
+/* ---------- left: dark panel ---------- */
+.left {
+  position: relative; overflow: hidden; isolation: isolate;
+  padding: 48px 40px; border-radius: 24px; color: #eaf7f0;
+  background: radial-gradient(120% 90% at 90% 0%, #1f6a45 0%, #0f2f20 55%, #0a1c14 100%);
+}
+.left::after { /* soft glow, purely decorative */
+  content: ""; position: absolute; z-index: -1; width: 340px; height: 340px; right: -120px; bottom: -120px;
+  background: radial-gradient(circle, rgba(63, 220, 143, .28), transparent 70%);
+}
+.left h1 { margin: 0; font-size: clamp(2rem, 4vw, 3rem); line-height: 1.08; letter-spacing: -.02em; }
+.lead { margin: 16px 0 0; max-width: 30rem; opacity: .85; line-height: 1.6; }
+
+.steps { list-style: none; margin: 36px 0 0; padding: 0; display: grid; gap: 22px; }
+.steps li { display: flex; gap: 16px; align-items: flex-start; }
+.steps li > span {
+  flex: 0 0 34px; height: 34px; border-radius: 50%; display: grid; place-items: center;
+  background: #3fdc8f; color: #06180f; font-weight: 700;
+}
+.steps strong { display: block; }
+.steps p { margin: 4px 0 0; opacity: .75; font-size: .95rem; }
+
+.contact { margin-top: 40px; padding-top: 28px; border-top: 1px solid rgba(255, 255, 255, .18); display: grid; gap: 8px; }
+.contact p { margin: 0 0 4px; opacity: .7; }
+.contact a { color: #eaf7f0; text-decoration: none; font-weight: 600; width: fit-content; }
+.contact a:hover { text-decoration: underline; }
+.contact .est { margin-top: 10px; color: #3fdc8f; }
+
+/* ---------- right: form card ---------- */
+.right { display: flex; }
+.formcard {
+  width: 100%; padding: 40px; background: #fff; color: #14201a; border-radius: 24px;
+  border: 1px solid rgba(20, 64, 43, .1); box-shadow: 0 24px 60px rgba(15, 47, 32, .12);
+}
+.formcard h2 { margin: 0; font-size: 1.6rem; }
+.sub { margin: 6px 0 24px; color: #5a6b62; }
+
+/* restyle the shared ProjectForm for this page only */
+.wrap .formcard :global(.pform) { width: 100%; max-width: none; margin: 0; gap: 18px; text-align: left; }
+.wrap .formcard :global(.pform) label { font-weight: 600; font-size: .92rem; color: #14201a; gap: 8px; }
+.wrap .formcard :global(.pform) :is(input, select, textarea) {
+  width: 100%; padding: 14px 16px; border-radius: 12px; font: inherit; color: #14201a;
+  background: #f5f9f7; border: 1.5px solid #d6e3dc;
+  transition: border-color .15s ease, background-color .15s ease, box-shadow .15s ease;
+}
+.wrap .formcard :global(.pform) :is(input, select, textarea):hover { border-color: #a9c4b6; }
+.wrap .formcard :global(.pform) :is(input, select, textarea):focus {
+  outline: none; background: #fff; border-color: #1f8a5b; box-shadow: 0 0 0 4px rgba(31, 138, 91, .18);
+}
+.wrap .formcard :global(.pform) select option { background: #fff; color: #14201a; }
+.wrap .formcard :global(.pform) textarea { min-height: 140px; resize: vertical; }
+.wrap .formcard :global(.pform) :global(.btn) {
+  width: 100%; justify-content: center; padding: 16px; border-radius: 12px; font-size: 1rem;
+  background: #14402b; color: #fff;
+}
+.wrap .formcard :global(.pform) :global(.btn):hover { background: #1b5a3b; }
+.wrap .formcard :global(.form-note) { text-align: center; color: #5a6b62; }
+.wrap .formcard :global(.form-done) { border: 0; background: #eaf6ef; border-radius: 16px; text-align: center; padding: 40px 24px; }
+
+@media (max-width: 900px) {
+  .wrap { padding: 28px 0 56px; }
+  .grid { grid-template-columns: 1fr; }
+  .left, .formcard { padding: 28px 22px; border-radius: 20px; }
+}

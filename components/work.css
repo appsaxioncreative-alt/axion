@@ -1,0 +1,88 @@
+/* "Our work" section. All classes prefixed work-. */
+
+.work-wrap { position: relative; }
+
+/* ---------- intro ---------- */
+.work-intro { max-width: 640px; margin-bottom: 36px; }
+.work-intro > * { opacity: 0; transform: translateY(20px); transition: opacity .7s ease, transform .7s cubic-bezier(.2, .8, .2, 1); }
+.work-intro.in > * { opacity: 1; transform: none; }
+.work-intro.in > :nth-child(2) { transition-delay: .1s; }
+.work-intro.in > :nth-child(3) { transition-delay: .2s; }
+
+.work-live {
+  display: inline-flex; align-items: center; gap: 9px; margin-bottom: 14px;
+  padding: 6px 14px; border-radius: 999px; font-size: .85rem; font-weight: 700;
+  background: var(--c-soft, #e8f1eb); color: var(--c-deep, #164b35);
+  font-variant-numeric: tabular-nums;
+}
+.work-live b {
+  width: 9px; height: 9px; border-radius: 50%; background: #1fb26b;
+  animation: workPulse 1.8s infinite;
+}
+@keyframes workPulse {
+  0% { box-shadow: 0 0 0 0 rgba(31, 178, 107, .6); }
+  70%, 100% { box-shadow: 0 0 0 9px rgba(31, 178, 107, 0); }
+}
+
+.work-intro h2 { margin: 0 0 10px; font-size: clamp(1.9rem, 4vw, 3rem); line-height: 1.1; letter-spacing: -.03em; }
+.work-intro h2 em {
+  font-style: normal;
+  background: linear-gradient(90deg, var(--c-main, #26734d), var(--c-neon, #3fdc8f));
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+}
+.work-intro p { margin: 0; color: #5f6e66; font-size: 1.05rem; max-width: 48ch; }
+
+/* ---------- stage behind the carousel ---------- */
+.work-stage {
+  position: relative; isolation: isolate; overflow: hidden;
+  padding: 28px 0 8px; border-radius: 28px;
+  border: 1px solid var(--c-line, #e3eae4);
+  background: linear-gradient(180deg, rgba(var(--c-main-rgb, 38, 115, 77), .06), transparent 60%), #fff;
+}
+.work-stage::before {              /* faint grid */
+  content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  background-image:
+    linear-gradient(rgba(var(--c-main-rgb, 38, 115, 77), .06) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(var(--c-main-rgb, 38, 115, 77), .06) 1px, transparent 1px);
+  background-size: 40px 40px;
+  mask-image: radial-gradient(ellipse at 50% 30%, #000 25%, transparent 80%);
+  -webkit-mask-image: radial-gradient(ellipse at 50% 30%, #000 25%, transparent 80%);
+}
+.work-stage::after {               /* colour glow */
+  content: ""; position: absolute; left: 50%; top: -80px; width: 70%; height: 260px;
+  transform: translateX(-50%); z-index: -1; pointer-events: none;
+  background: radial-gradient(closest-side, rgba(var(--c-main-rgb, 38, 115, 77), .16), transparent);
+}
+
+/* ---------- closing bar ---------- */
+.work-cta {
+  display: flex; align-items: center; justify-content: space-between; gap: 20px; flex-wrap: wrap;
+  margin-top: 28px; padding: 22px 28px; border-radius: 22px; color: #fff;
+  background: linear-gradient(135deg, var(--c-dark, #103626), var(--c-deep, #164b35));
+  box-shadow: 0 16px 40px rgba(var(--c-main-rgb, 38, 115, 77), .2);
+}
+.work-cta strong { display: block; font-size: 1.15rem; }
+.work-cta span { opacity: .8; font-size: .95rem; }
+.work-cta-btns { display: flex; gap: 10px; flex-wrap: wrap; }
+.work-cta .btn {
+  padding: .75rem 1.4rem; border-radius: 999px; font-weight: 700;
+  transition: transform .2s ease, box-shadow .2s ease, background .2s, color .2s;
+}
+.work-cta .btn:hover { transform: translateY(-2px); }
+.work-cta .btn.go { background: var(--c-neon, #3fdc8f); border-color: var(--c-neon, #3fdc8f); color: var(--c-ink-on-neon, #06180f); }
+.work-cta .btn.go:hover { box-shadow: 0 10px 26px rgba(var(--c-neon-rgb, 63, 220, 143), .4); }
+.work-cta .btn.line { background: transparent; color: #fff; border: 1.5px solid rgba(255, 255, 255, .55); }
+.work-cta .btn.line:hover { background: #fff; color: var(--c-dark, #103626); }
+.work-arrow { display: inline-block; margin-left: 8px; transition: transform .2s ease; }
+.work-cta .btn:hover .work-arrow { transform: translateX(4px); }
+
+@media (max-width: 700px) {
+  .work-stage { border-radius: 20px; padding-top: 20px; }
+  .work-cta { padding: 20px; }
+  .work-cta-btns { width: 100%; }
+  .work-cta .btn { flex: 1; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .work-intro > * { opacity: 1; transform: none; transition: none; }
+  .work-live b { animation: none; }
+}
