@@ -1,0 +1,145 @@
+/* About page only. All classes are prefixed abt-. */
+
+/* ---------- Hero ---------- */
+.abt-hero {
+  position: relative; overflow: hidden; isolation: isolate;
+  background: radial-gradient(120% 100% at 85% 0%, #1c5a3b 0%, #0e2a1d 55%, #0a1c14 100%);
+  color: #eaf7f0;
+}
+.abt-hero::before {
+  content: ""; position: absolute; inset: 0; z-index: -1;
+  background-image:
+    linear-gradient(rgba(63, 220, 143, .07) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(63, 220, 143, .07) 1px, transparent 1px);
+  background-size: 44px 44px;
+  mask-image: radial-gradient(ellipse at 70% 40%, #000 20%, transparent 75%);
+  -webkit-mask-image: radial-gradient(ellipse at 70% 40%, #000 20%, transparent 75%);
+}
+.abt-hero-inner {
+  width: min(1160px, 92%); margin: 0 auto; padding: 84px 0 92px;
+  display: grid; grid-template-columns: 1.05fr .95fr; gap: 48px; align-items: center;
+}
+.abt-kicker { color: #3fdc8f; font-weight: 600; margin: 0 0 12px; }
+.abt-hero h1 { font-size: clamp(2.3rem, 5.2vw, 4.2rem); line-height: 1.04; letter-spacing: -.03em; margin: 0 0 18px; }
+.abt-hero h1 em { font-style: normal; color: #3fdc8f; }
+.abt-hero-lead { max-width: 34rem; font-size: 1.08rem; opacity: .85; margin: 0 0 28px; }
+.abt-hero-badges { display: flex; flex-wrap: wrap; gap: 10px; }
+.abt-hero-badges span {
+  padding: 7px 14px; border-radius: 999px; font-size: .86rem; font-weight: 600;
+  border: 1px solid rgba(63, 220, 143, .35); background: rgba(63, 220, 143, .08);
+}
+
+/* ---------- Studio window ---------- */
+.abt-win {
+  min-width: 0; overflow: hidden; border-radius: 16px; background: #08140e; color: #d7efe2;
+  border: 1px solid rgba(63, 220, 143, .28);
+  box-shadow: 0 30px 70px -20px rgba(0, 0, 0, .6), 0 0 60px rgba(63, 220, 143, .08);
+}
+.abt-win-bar { display: flex; align-items: center; gap: 7px; padding: 11px 14px; background: rgba(255, 255, 255, .05); }
+.abt-win-bar > i { width: 10px; height: 10px; border-radius: 50%; background: #ff5f57; }
+.abt-win-bar > i:nth-child(2) { background: #febc2e; }
+.abt-win-bar > i:nth-child(3) { background: #28c840; }
+.abt-win-title { margin-left: 10px; font: .78rem ui-monospace, Menlo, Consolas, monospace; opacity: .55; }
+.abt-win-tabs { display: flex; flex-wrap: wrap; gap: 8px; padding: 16px 18px 0; }
+.abt-win-tabs button {
+  padding: 6px 12px; border-radius: 8px; cursor: pointer; font: inherit; font-size: .82rem;
+  background: transparent; color: inherit; border: 1px solid rgba(255, 255, 255, .12);
+  transition: background .2s, border-color .2s, color .2s;
+}
+.abt-win-tabs button.on { background: rgba(63, 220, 143, .14); border-color: rgba(63, 220, 143, .5); color: #3fdc8f; }
+.abt-win-body { min-height: 220px; padding: 26px 22px; animation: abtIn .4s ease both; }
+.abt-win-num { font: 700 .8rem ui-monospace, Menlo, Consolas, monospace; color: #3fdc8f; }
+.abt-win-body h3 { margin: 8px 0 10px; font-size: 1.5rem; color: #fff; }
+.abt-win-body p { margin: 0; line-height: 1.7; opacity: .8; }
+.abt-progress { height: 3px; background: rgba(255, 255, 255, .08); }
+.abt-progress i {
+  display: block; height: 100%; background: linear-gradient(90deg, #26734d, #3fdc8f);
+  animation: abtFill 6s linear forwards;
+}
+.abt-win:hover .abt-progress i, .abt-win:focus-within .abt-progress i { animation-play-state: paused; }
+
+/* ---------- Scroll reveal ---------- */
+.abt-reveal { height: 100%; transition: opacity .6s ease, transform .6s ease; }
+.abt-reveal.abt-wait { opacity: 0; transform: translateY(18px); }
+
+/* ---------- Story cards ---------- */
+.abt-story { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 24px; }
+.abt-card {
+  position: relative; overflow: hidden; height: 100%; box-sizing: border-box; padding: 26px;
+  background: #fff; border: 1px solid #e3eae4; border-radius: 20px;
+  box-shadow: 0 8px 30px rgba(23, 39, 30, .05); transition: transform .2s ease, box-shadow .2s ease;
+}
+.abt-card::after {
+  content: ""; position: absolute; inset: 0; pointer-events: none; opacity: 0; transition: opacity .25s ease;
+  background: radial-gradient(260px circle at var(--sx, 50%) var(--sy, 50%), rgba(38, 115, 77, .16), transparent 70%);
+}
+.abt-card:hover { transform: translateY(-4px); box-shadow: 0 18px 40px rgba(23, 39, 30, .1); }
+.abt-card:hover::after { opacity: 1; }
+.abt-card h3 { margin: 0 0 8px; font-size: 1.15rem; }
+.abt-card p { margin: 0; color: #718078; line-height: 1.65; }
+.abt-num {
+  display: inline-block; margin-bottom: 14px; padding: 3px 10px; border-radius: 999px;
+  background: #e8f1eb; color: #164b35; font-weight: 700; font-size: .78rem; letter-spacing: .06em;
+}
+
+/* ---------- Why us: connected steps ---------- */
+.abt-steps {
+  list-style: none; margin: 0; padding: 0;
+  display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 24px;
+}
+.abt-steps li { position: relative; }
+.abt-steps li:not(:last-child)::before {
+  content: ""; position: absolute; top: 21px; left: 54px; right: -14px; height: 2px;
+  background: linear-gradient(90deg, #26734d, #e3eae4);
+}
+.abt-dot {
+  display: grid; place-items: center; width: 44px; height: 44px; margin-bottom: 18px; border-radius: 50%;
+  background: #164b35; color: #fff; font-weight: 700; box-shadow: 0 0 0 6px #e8f1eb;
+}
+.abt-steps h3 { margin: 0 0 8px; font-size: 1.05rem; }
+.abt-steps p { margin: 0; color: #718078; line-height: 1.65; font-size: .94rem; }
+
+/* ---------- Industry explorer ---------- */
+.abt-explorer { display: grid; grid-template-columns: .8fr 1.2fr; gap: 24px; }
+.abt-list { display: grid; gap: 10px; }
+.abt-list button {
+  display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 16px 20px;
+  border-radius: 14px; border: 1px solid #e3eae4; background: #fff; color: #164b35;
+  font: inherit; font-weight: 600; text-align: left; cursor: pointer;
+  transition: background .2s, color .2s, transform .2s;
+}
+.abt-list button b { opacity: 0; transform: translateX(-6px); transition: opacity .2s, transform .2s; }
+.abt-list button.on { background: #164b35; color: #fff; transform: translateX(4px); }
+.abt-list button.on b { opacity: 1; transform: none; }
+.abt-detail {
+  display: grid; align-items: end; min-height: 280px; padding: 36px; border-radius: 20px; color: #eaf7f0;
+  background: radial-gradient(120% 100% at 85% 0%, #1c5a3b 0%, #0e2a1d 55%, #0a1c14 100%);
+}
+.abt-detail article { animation: abtIn .35s ease both; }
+.abt-detail article[hidden] { display: none; }
+.abt-detail-num { display: block; font-size: 4rem; font-weight: 800; line-height: 1; color: rgba(63, 220, 143, .35); }
+.abt-detail h3 { margin: 14px 0 10px; font-size: 1.7rem; color: #fff; }
+.abt-detail p { margin: 0; max-width: 34rem; line-height: 1.7; opacity: .85; }
+
+.abt-win-tabs button:focus-visible, .abt-list button:focus-visible { outline: 2px solid #3fdc8f; outline-offset: 2px; }
+
+@keyframes abtIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+@keyframes abtFill { from { width: 0; } to { width: 100%; } }
+
+/* ---------- Responsive ---------- */
+@media (max-width: 900px) {
+  .abt-hero-inner { grid-template-columns: 1fr; padding: 56px 0 64px; gap: 36px; }
+  .abt-explorer { grid-template-columns: 1fr; }
+  .abt-steps { grid-auto-flow: row; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .abt-steps li::before { display: none; }
+}
+@media (max-width: 520px) {
+  .abt-steps { grid-template-columns: 1fr; }
+  .abt-win-body { min-height: 250px; padding: 20px 18px; }
+  .abt-detail { min-height: 240px; padding: 24px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .abt-win-body, .abt-detail article, .abt-progress i { animation: none !important; }
+  .abt-reveal, .abt-card, .abt-list button, .abt-list button b { transition: none; }
+}

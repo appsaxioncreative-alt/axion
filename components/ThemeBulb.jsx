@@ -1,7 +1,7 @@
 'use client';
 
 import { useEffect, useRef, useState } from 'react';
-
+import { usePathname } from 'next/navigation';
 const THEMES = [
   { id: 'forest', name: 'Forest', color: '#26734d' },
   { id: 'ocean', name: 'Ocean', color: '#1d6fd1' },
@@ -19,6 +19,23 @@ export default function ThemeBulb() {
   const wrapRef = useRef(null);
   const startTilt = useRef(() => {});
   const kick = useRef(() => {});
+
+
+    /* ---------- show only on the home page, at the top ---------- */
+  const pathname = usePathname();
+  const [atTop, setAtTop] = useState(true);
+  const visible = pathname === '/' && atTop;
+
+  useEffect(() => {
+    const update = () => setAtTop(window.scrollY <= 10);
+    update();
+    window.addEventListener('scroll', update, { passive: true });
+    return () => window.removeEventListener('scroll', update);
+  }, [pathname]);
+
+  useEffect(() => {
+    if (!visible) setOpen(false);
+  }, [visible]);
 
   /* ---------- theme: load + apply ---------- */
   useEffect(() => {
@@ -126,8 +143,15 @@ export default function ThemeBulb() {
   };
 
   return (
-    <div className="bulb-wrap" ref={wrapRef}>
-      <div className="bulb-glow" aria-hidden="true" />
+    <div
+      className="bulb-wrap"
+      ref={wrapRef}
+      style={{
+        opacity: visible ? 1 : 0,
+        visibility: visible ? 'visible' : 'hidden',
+        transition: 'opacity .25s, visibility .25s',
+      }}
+    >      <div className="bulb-glow" aria-hidden="true" />
             <span className="bulb-pin" aria-hidden="true" />   {/* NEW */}
 
       <div className="bulb-swing" ref={swingRef}>

@@ -1,20 +1,19 @@
 'use client';
 import { useEffect } from 'react';
+import { usePathname } from 'next/navigation';
 
-// Header is transparent over the hero, and gets a solid background once you scroll past it.
+// Header is transparent at the top of the page, and gets a solid background as soon as you scroll.
 export default function HeaderScroll() {
+  const pathname = usePathname();
+
   useEffect(() => {
     const header = document.querySelector('.nav-wrap');
-    const hero = document.querySelector('.cine');
-    if (!header || !hero) return;
-    const update = () => {
-      const limit = hero.offsetHeight - header.offsetHeight - 8;
-      header.classList.toggle('scrolled', window.scrollY >= limit);
-    };
+    if (!header) return;
+    const update = () => header.classList.toggle('scrolled', window.scrollY > 10);
     update();
     window.addEventListener('scroll', update, { passive: true });
-    window.addEventListener('resize', update);
-    return () => { window.removeEventListener('scroll', update); window.removeEventListener('resize', update); };
-  }, []);
+    return () => window.removeEventListener('scroll', update);
+  }, [pathname]);
+
   return null;
 }
